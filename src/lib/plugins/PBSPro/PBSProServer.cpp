@@ -863,7 +863,6 @@ bool CPBSProServer::SubmitJob(CJob& job,bool verbose)
     StartTimer();
 
     CFileName script    = job.GetMainScriptName();
-    CFileName infout    = job.GetInfoutName();
     CFileName queue     = job.GetQueue();
     CFileName jobtitle  = job.GetJobTitle();
     CSmallString depjid = job.GetItem("basic/external","INF_EXTERNAL_START_AFTER");
@@ -925,6 +924,9 @@ bool CPBSProServer::SubmitJob(CJob& job,bool verbose)
 
     set_attribute(p_first,ATTR_N,NULL,jobtitle);
     p_prev = p_first;
+
+    CSmallString flavour = job.ResourceList.GetResourceValue("infoutloc");
+    CFileName infout     = job.GetInfoutName(flavour);
 
     set_attribute(p_prev,ATTR_o,NULL,infout);
     set_attribute(p_prev,ATTR_e,NULL,infout);

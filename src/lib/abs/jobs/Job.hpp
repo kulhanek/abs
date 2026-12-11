@@ -259,7 +259,7 @@ public:
     const CSmallString GetJobKey(void);
 
     /// get job main script stadard output file name
-    const CFileName GetInfoutName(void);
+    const CFileName GetInfoutName(const CSmallString& favour);
 
     /// get job queue
     const CSmallString GetQueue(void);

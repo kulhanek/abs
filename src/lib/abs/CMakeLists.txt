@@ -49,6 +49,7 @@ SET(ABS_SRC
         resources/default/RVMPISlotsPerNode.cpp
         resources/default/RVRandomize.cpp
         resources/default/RVInputData.cpp
+        resources/default/RVInfoutLocation.cpp
 
     # jobs ---------------------------------------
         jobs/search/nodes/NodeMask.tab.c

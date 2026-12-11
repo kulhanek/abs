@@ -3971,11 +3971,19 @@ const CSmallString CJob::GetDataOut(void)
 
 //------------------------------------------------------------------------------
 
-const CFileName CJob::GetInfoutName(void)
+const CFileName CJob::GetInfoutName(const CSmallString& flavour)
 {
-    CFileName host = GetItem("specific/resources","INF_STORAGE_MACHINE");
-    CFileName path = GetItem("specific/resources","INF_STORAGE_DIR");
-    CFileName infout;
+    CFileName infout,host,path;
+
+    if( flavour == "input" ){
+        host = GetItem("basic/jobinput","INF_INPUT_MACHINE");
+        path = GetItem("basic/jobinput","INF_INPUT_DIR");
+    } else {
+        // storage is default
+        host = GetItem("specific/resources","INF_STORAGE_MACHINE");
+        path = GetItem("specific/resources","INF_STORAGE_DIR");
+    }
+
     infout = host + ":" + path / GetFullJobName() + ".infout";
     return(infout);
 }
