@@ -368,18 +368,24 @@ void CBatchServers::PrintServerOverview(std::ostream& vout)
         CSmallString name, short_name;
         p_ele->GetAttribute("name",name);
         p_ele->GetAttribute("short",short_name);
-        if( FindBatchServer(name,false) == NULL ){
-            // indicate that the server is not available
-            vout << "<red>";
+        CBatchServerPtr server = FindBatchServer(name,false);
+        if( (server == NULL) || (server->IsScheduling() == false) ){
+            // indicate that the server is not available or is not scheduling
+            vout << "<red><b>";
         }
         if( default_srv == name ){
             vout << "# -> * " << setw(1) << short_name << " " << name;
         } else {
             vout << "# ->   " << setw(1) << short_name << " " << name;
         }
-        if( FindBatchServer(name,false) == NULL ){
+        // indicated that the server is not scheduling
+        if(server != NULL ){
+            if( server->IsScheduling() == false ){
+                vout << " - NOT SCHEDULING (" << server->GetComment() << ")</b></red>";
+            }
+        } else {
             // indicate that the server is not available
-            vout << " - ERROR - unable to connect to the server</red>";
+            vout << " - ERROR - unable to connect to the server</b></red>";
         }
         vout << endl;
         p_ele = p_ele->GetNextSiblingElement();

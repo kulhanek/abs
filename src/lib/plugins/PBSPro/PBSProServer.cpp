@@ -156,6 +156,24 @@ bool CPBSProServer::Init(const CSmallString& server_name,const CSmallString& sho
         return(false);
     }
 
+    // get scheduling and comment
+    StartTimer();
+
+    struct attrl attrs[2] = {};
+
+    attrs[0].name = const_cast<char*>(ATTR_scheduling);
+    attrs[0].next = &attrs[1];
+
+    attrs[1].name = const_cast<char*>(ATTR_comment);
+    attrs[1].next = nullptr;
+
+    struct batch_status* p_server_status = pbspro_statserver(ServerID,attrs,NULL);
+    if ( p_server_status != NULL ) {
+        get_attribute(p_server_status->attribs,ATTR_comment,NULL,Comment);
+        get_attribute(p_server_status->attribs,ATTR_scheduling,NULL,Scheduling);
+        pbspro_statfree(p_server_status);
+    }
+
     EndTimer();
     return(true);
 }

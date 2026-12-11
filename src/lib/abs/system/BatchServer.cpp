@@ -41,6 +41,8 @@ CBatchServer::CBatchServer(CPluginObject* p_objectinfo)
     ExecTime = 0;
     TimerStart = 0;
     AllowJobTransfer = true;
+    Scheduling = false;
+    Comment = "";
 }
 
 //------------------------------------------------------------------------------
@@ -57,6 +59,8 @@ CBatchServer::~CBatchServer(void)
 bool CBatchServer::Init(const CSmallString& server_name,const CSmallString& short_name,
                         const CSmallString& alt_names,bool job_transfer)
 {
+    Scheduling = false;
+    Comment = "";
     return(false);
 }
 
@@ -200,6 +204,20 @@ bool CBatchServer::PrintJob(std::ostream& sout,const CSmallString& name,bool inc
 const CSmallString CBatchServer::LocateJob(const CSmallString& jobid)
 {
     return("");
+}
+
+//------------------------------------------------------------------------------
+
+bool CBatchServer::IsScheduling(void) const
+{
+    return(Scheduling);
+}
+
+//------------------------------------------------------------------------------
+
+const CSmallString& CBatchServer::GetComment(void) const
+{
+    return(Comment);
 }
 
 //==============================================================================

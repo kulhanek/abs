@@ -117,6 +117,12 @@ public:
     //! locate job - return server name for the job
     virtual const CSmallString LocateJob(const CSmallString& jobid);
 
+    //! is scheduling
+    bool IsScheduling(void) const;
+
+    //! get server comment
+    const CSmallString& GetComment(void) const;
+
 // execution -------------------------------------------------------------------
     //! init specific resources for batch server
     virtual bool InitBatchResources(CResourceList* p_rl);
@@ -151,6 +157,9 @@ protected:
     bool            AllowJobTransfer;   // allow job transfer to another server
     size_t          ExecTime;           // execution time in clock ticks
     size_t          TimerStart;         // timer start time in clock ticks
+
+    bool            Scheduling;
+    CSmallString    Comment;
 };
 
 // -----------------------------------------------------------------------------
